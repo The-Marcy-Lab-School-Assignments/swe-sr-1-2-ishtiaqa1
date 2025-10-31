@@ -37,7 +37,7 @@ const usersArray = [
   }
 ]
 
-const usersObject = [
+const usersObject = {
   Spongebob: {
     id: 214,
     username: 'Spongebob',
@@ -53,7 +53,7 @@ const usersObject = [
     username: 'Patrick',
     password: 'whoareyoupeople???'
   }
-]
+}
 ```
 
 Compare and contrast these two options. Which would _you_ choose and why? What are the tradeoffs of each container? Consider how the container you choose makes it easy / difficult to find a user, to iterate through the users, etc...
@@ -61,3 +61,64 @@ Compare and contrast these two options. Which would _you_ choose and why? What a
 ### Response
 
 Add your response here...
+
+**Arrays** are already **ordered**, **indexed**, and even have **array methods** to be more efficient. The **arrays** also are mainly used when elements are all the same type, compared to **objects** which can have different **keys** and **values**, and are also not indexed. While it may be faster to use **objects** to look for or update the **objects**, for the above reasons an **array** of **objects** would make the most sense.
+
+This is especially true because we are choosing to store **objects** of the same type which include the same **key value pairs**. Therefore, it makes most sense to choose an **array container**, which would make it easily **iterable** (indexed), and include many **array methods**, such as `.filter`, `.reduce`, `.forEach`, etc.
+
+An example:
+
+```js
+const usersArray = [
+  {
+    id: 214,
+    username: 'Spongebob',
+    password: 'dandelion'
+  },
+  {
+    id: 592,
+    username: 'Squidward',
+    password: 'clarinet'
+  },
+  {
+    id: 723,
+    username: 'Patrick',
+    password: 'whoareyoupeople???'
+  }
+]
+
+const usersObject = {
+  Spongebob: {
+    id: 214,
+    username: 'Spongebob',
+    password: 'dandelion'
+  },
+  Squidward: {
+    id: 592,
+    username: 'Squidward',
+    password: 'clarinet'
+  },
+  Patrick: {
+    id: 723,
+    username: 'Patrick',
+    password: 'whoareyoupeople???'
+  }
+}
+//Iterate and print each users username with array container
+usersArray.forEach((user) => console.log(user.username));
+// Prints:
+// Spongerbob
+// Squidward
+// Patrick
+
+//Iterate and print each users username with object container
+for (const key in usersObject) {
+  console.log(usersObject[key].username);
+}
+// Prints:
+// Spongerbob
+// Squidward
+// Patrick
+```
+
+We can see here how effective it is to be using the **array method** `.forEach` to loop through the `userArray` and print the `username` property of each user. Compared to getting each key in the `userObject` then accessing the value, then finally accessing the `username` and printing it.
